@@ -1,0 +1,39 @@
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.dashboard__card {
+  padding: 20px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s ease;
+  border-radius: 12px;
+
+  &:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+}
+
+.dashboard__icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  opacity: 0.8;
+  min-width: 100%;
+  height: auto;
+}
+
+.dashboard__title {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.dashboard__text {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+

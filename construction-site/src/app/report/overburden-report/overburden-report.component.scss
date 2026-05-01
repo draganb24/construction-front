@@ -1,0 +1,32 @@
+.dashboard {
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px;
+
+  &__report-totals {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 40px; // red gap / column gap
+    margin-top: 10px;
+  }
+
+  &__report-total {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f5f5f5;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+
+  &__edit-btn {
+    margin-top: 8px;
+    margin-left: auto;
+    mat-icon {
+      color: black;
+    }
+  }
+
+}
+

@@ -1,0 +1,122 @@
+<div class="table">
+
+  <!-- SEARCH -->
+  <mat-form-field appearance="outline"
+                  class="table__search">
+    <mat-label>Pretraga</mat-label>
+
+    @if (searchControl()) {
+      <input
+        matInput
+        [formControl]="searchControl()"
+        [matAutocomplete]="auto"
+      />
+    }
+    @if (searchControl().value) {
+      <button matSuffix
+              mat-icon-button
+              (click)="searchControl().setValue('')">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+
+    <mat-autocomplete #auto="matAutocomplete"
+                      [displayWith]="displayFn()">
+      @for (item of autocompleteOptions(); track trackByFn()(item)) {
+        <mat-option [value]="item">
+          {{ item ? displayFn()(item) : '' }}
+        </mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- TABLE -->
+  <table
+    mat-table
+    [dataSource]="dataSource()"
+    matSort
+    class="table__table mat-elevation-z3">
+
+    <!-- DYNAMIC COLUMNS -->
+    @for (col of columns(); track col.key) {
+      <ng-container [matColumnDef]="col.key">
+
+        <th mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="table__header-cell">
+          {{ col.label }}
+        </th>
+
+        <td mat-cell
+          *matCellDef="let element"
+          class="table__cell">
+          {{ element[col.key] }}
+        </td>
+
+      </ng-container>
+    }
+
+    <!-- EDIT -->
+    <ng-container matColumnDef="edit">
+      <th mat-header-cell
+          *matHeaderCellDef
+          class="table__header-cell">
+        Izmjeni
+      </th>
+
+      <td mat-cell
+          *matCellDef="let element"
+          class="table__cell">
+        <button mat-icon-button
+                color="primary"
+                (click)="edit.emit(element)">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- DELETE -->
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell
+          *matHeaderCellDef
+          class="table__header-cell">
+        Obriši
+      </th>
+
+      <td mat-cell
+          *matCellDef="let element"
+          class="table__cell">
+        <button mat-icon-button
+                color="warn"
+                (click)="delete.emit(element)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- HEADER / ROWS -->
+    <tr mat-header-row
+      *matHeaderRowDef="displayedColumns(); sticky: true"
+      class="table__header-row"></tr>
+
+    <tr mat-row
+      *matRowDef="let row; columns: displayedColumns()"
+      class="table__row"></tr>
+
+  </table>
+
+  <!-- EMPTY STATE -->
+  @if (dataSource().filteredData.length === 0 && searchControl().value) {
+    <app-empty-state
+      [title]="emptyTitle()"
+      [description]="emptyDescription()">
+    </app-empty-state>
+  }
+
+  <!-- PAGINATOR -->
+  <mat-paginator
+    [pageSize]="10"
+    [pageSizeOptions]="[5, 10, 20]" />
+
+</div>

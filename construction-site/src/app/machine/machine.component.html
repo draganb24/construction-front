@@ -1,0 +1,17 @@
+<div class="machines">
+  <h2>Mašine</h2>
+
+  <app-data-table
+    [dataSource]="dataSource"
+    [columns]="columns"
+    [displayedColumns]="displayedColumns"
+    [searchControl]="searchControl"
+    [autocompleteOptions]="filteredMachines"
+    [displayFn]="displayMachine"
+    emptyTitle="Nema pronađenih mašina"
+    emptyDescription="Pokušajte promijeniti pojam za pretragu."
+    (edit)="editMachine($event)"
+    (delete)="deleteMachine($event)"
+    [trackByFn]="trackMachine">
+  </app-data-table>
+</div>

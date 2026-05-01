@@ -1,0 +1,17 @@
+<div class="workers">
+  <h2>Radnici</h2>
+
+  <app-data-table
+    [dataSource]="dataSource"
+    [columns]="columns"
+    [displayedColumns]="displayedColumns"
+    [searchControl]="searchControl"
+    [autocompleteOptions]="filteredWorkers"
+    [displayFn]="displayWorker"
+    emptyTitle="Nema pronađenih radnika"
+    emptyDescription="Pokušajte promijeniti pojam za pretragu."
+    (edit)="editWorker($event)"
+    (delete)="deleteWorker($event)"
+    [trackByFn]="trackWorker">
+  </app-data-table>
+</div>

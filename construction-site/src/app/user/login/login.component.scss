@@ -1,0 +1,36 @@
+.login {
+  max-width: 400px;
+  margin: 0rem auto;
+  padding: 1rem;
+  min-height: 100%;
+
+  &__header {
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  &__content {
+    margin-top: 1rem;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__field {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  &__button {
+    width: 100%;
+    background-color: #0F0F0F !important;
+    color: #fff !important;
+  }
+}
+

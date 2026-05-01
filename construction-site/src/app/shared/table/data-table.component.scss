@@ -1,0 +1,55 @@
+.table {
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  &__search {
+    width: 300px;
+  }
+
+  /* TABLE */
+  &__table {
+    width: 100%;
+    border: 2px solid #000;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  &__header-row {
+    background-color: #000;
+  }
+
+  &__header-cell {
+    background-color: #000;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* CELLS */
+  &__cell {
+    font-size: 14px;
+  }
+
+  /* ZEBRA ROWS */
+  &__row:nth-child(even) {
+    background-color: #c7c7c7;
+  }
+
+  /* COLUMN DIVIDERS */
+  &__cell,
+  &__header-cell {
+    border-right: 1px solid #000;
+  }
+
+  &__cell:last-child,
+  &__header-cell:last-child {
+    border-right: none;
+  }
+
+  /* PAGINATOR */
+  mat-paginator {
+    margin-top: 10px;
+  }
+}

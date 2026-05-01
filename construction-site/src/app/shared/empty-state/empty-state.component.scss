@@ -1,0 +1,20 @@
+.empty-state {
+  margin: 40px 0;
+  padding: 32px;
+  text-align: center;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  background: #fafafa;
+
+  &__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #666;
+  }
+}

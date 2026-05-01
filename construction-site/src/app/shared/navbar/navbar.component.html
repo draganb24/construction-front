@@ -1,0 +1,10 @@
+<mat-toolbar class="dashboard-navbar">
+  <span class="dashboard-navbar__title">Construction</span>
+  <span class="dashboard-navbar__spacer"></span>
+
+  @if(isLoggedIn) {
+  <button class="dashboard-navbar__button" mat-button (click)="logout()">
+    Izloguj se
+  </button>
+  }
+</mat-toolbar>

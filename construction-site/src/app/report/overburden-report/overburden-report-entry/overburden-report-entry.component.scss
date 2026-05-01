@@ -1,0 +1,32 @@
+.entries-table__container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.entries-table {
+  min-width: 1200px;
+  border: 2px solid #000;
+  border-radius: 4px;
+  overflow: hidden;
+
+  /* HEADER */
+  &__header-row {
+    background-color: #000;
+  }
+
+  &__header-cell {
+    background-color: #000;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* BODY */
+  &__cell {
+    font-size: 14px;
+  }
+
+  /* Zebra */
+  &__row:nth-child(even) {
+    background-color: #c7c7c7;
+  }
+}

@@ -1,0 +1,80 @@
+@let page = overburdenReports();
+@let hasFilters = startDate() || endDate() || workerId() || machineId();
+
+<app-overburden-report-filters
+  (filtersChange)="onFiltersChange($event)">
+</app-overburden-report-filters>
+
+@if (page?.content?.length === 0 && hasFilters) {
+
+  <app-empty-state
+    title="Nema rezultata za odabrane filtere"
+    description="Pokušajte promijeniti vrijednosti filtriranja.">
+  </app-empty-state>
+
+} @else if (page) {
+  <div class="dashboard">
+
+    @let totalsMap = reportTotals();
+
+    @for (report of page?.content; track report.id) {
+
+      @let totals = totalsMap.get(report.id);
+
+      <mat-accordion multi="false">
+        <mat-expansion-panel hideToggle>
+          <mat-expansion-panel-header>
+            <mat-panel-title> Otkrivka: {{ report.reportDate | date:'dd.MM.yyyy' }}</mat-panel-title>
+            <mat-panel-description>
+              <p class="dashboard__report-description">{{ report.description }}</p>
+            </mat-panel-description>
+            <button
+              mat-raised-button
+              color="primary"
+              class="dashboard__edit-btn"
+              (click)="onEditClick($event, report)"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+          </mat-expansion-panel-header>
+
+          <p class="dashboard__report-note"><strong>Napomena: </strong> {{ report.note }}</p>
+          <p class="dashboard__report-note"><strong>Ukupno: </strong></p>
+
+          <div class="dashboard__report-totals">
+
+            @for (item of totalsConfig; track item.key) {
+              <div class="dashboard__report-total">
+                <strong>{{ item.label }}:</strong>
+                {{ totals?.[item.key] }}
+              </div>
+            }
+
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel #panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Detalji otkrivke</mat-panel-title>
+            <mat-panel-description>Prikaži detalje</mat-panel-description>
+          </mat-expansion-panel-header>
+
+          @defer (when panel.expanded) {
+            <app-overburden-report-entry
+              [entries]="report.entries"
+            ></app-overburden-report-entry>
+          }
+        </mat-expansion-panel>
+      </mat-accordion>
+    }
+
+    <mat-paginator
+      [length]="totalElements()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)">
+    </mat-paginator>
+
+  </div>
+}

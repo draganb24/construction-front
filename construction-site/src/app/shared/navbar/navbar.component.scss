@@ -1,0 +1,20 @@
+.dashboard-navbar {
+  display: flex;
+  align-items: center;
+  background-color: #0F0F0F;
+  color: #ffffff;
+
+  &__title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__spacer {
+    flex: 1 1 auto;
+  }
+
+  &__button {
+    color: #ffffff;
+    background-color: #616161;
+  }
+}

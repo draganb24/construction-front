@@ -1,0 +1,79 @@
+.overburden-dialog {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__field {
+    width: 100%;
+    mat-form-field {
+      width: 100%;
+    }
+  }
+
+  &__entries-title {
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+
+  &__add-button {
+    margin-bottom: 15px;
+    background-color: #0F0F0F !important;
+    color: #fff !important;
+  }
+
+  &__cancel-button {
+    color: #0F0F0F !important;
+  }
+
+  &__confirm-button, &__remove-button {
+    background-color: #0F0F0F !important;
+    color: #fff !important;
+  }
+
+  &__entries {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__entry {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &-title {
+      margin-bottom: 10px;
+    }
+
+    .mat-divider {
+      margin-top: 10px;
+    }
+  }
+
+  &__remove-button {
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+
+  &__actions {
+    margin-top: 20px;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+  }
+
+  &__confirm-button {
+    background-color: #0F0F0F !important;
+    color: #fff !important;
+  }
+
+  &__cancel-button {
+    color: #0F0F0F !important;
+  }
+}

@@ -1,0 +1,36 @@
+<mat-sidenav-container class="user-layout">
+
+  <!-- Sidebar -->
+  <mat-sidenav mode="side" opened class="user-layout__sidebar">
+
+    <mat-nav-list class="user-layout__nav-list">
+
+      <a mat-list-item routerLink="/user/dashboard" routerLinkActive="user-layout__nav-link--active"
+         class="user-layout__nav-link">
+        <mat-icon class="user-layout__nav-icon">home</mat-icon>
+        <span class="user-layout__nav-text"> Početna</span>
+      </a>
+
+      <a mat-list-item routerLink="/user/workers" routerLinkActive="user-layout__nav-link--active"
+         class="user-layout__nav-link">
+        <mat-icon class="user-layout__nav-icon">people</mat-icon>
+        <span class="user-layout__nav-text"> Radnici</span>
+      </a>
+
+      <a mat-list-item routerLink="/user/machines" routerLinkActive="user-layout__nav-link--active"
+         class="user-layout__nav-link">
+        <mat-icon class="user-layout__nav-icon">build</mat-icon>
+        <span class="user-layout__nav-text"> Mašine</span>
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <!-- Content -->
+  <mat-sidenav-content class="user-layout__content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
+

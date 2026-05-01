@@ -1,0 +1,33 @@
+.dashboard {
+
+  &__filters {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__chips {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__chip {
+    background-color: #000 !important;
+    color: #fff !important;
+    font-weight: 500;
+
+    /* X dugme */
+    button[matChipRemove] {
+      color: #fff !important;
+      opacity: 0.8;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+}

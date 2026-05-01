@@ -1,0 +1,41 @@
+<mat-card class="login">
+  <mat-card-header class="login__header">
+    <h2 class="login__title">Ulogujte se</h2>
+  </mat-card-header>
+
+  <mat-card-content class="login__content">
+    <form [formGroup]="userForm" (ngSubmit)="login()" class="login__form">
+
+      <mat-form-field appearance="outline" class="login__field">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="Email">
+
+        <mat-icon matSuffix>email</mat-icon>
+
+        @if (userForm.controls.email.hasError('required')) {
+          <mat-error>Email je obavezan.</mat-error>
+        }
+
+        @if (userForm.controls.email.hasError('email')) {
+          <mat-error>Unesite validan email.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="login__field">
+        <mat-label>Lozinka</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Lozinka">
+        <mat-icon matSuffix>lock</mat-icon>
+
+        @if (userForm.controls.password.hasError('required')) {
+          <mat-error>Lozinka je obavezna.</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-raised-button class="login__button">
+        Uloguj se
+      </button>
+
+    </form>
+  </mat-card-content>
+</mat-card>
+

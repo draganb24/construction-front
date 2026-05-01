@@ -1,0 +1,251 @@
+<h2 mat-dialog-title
+    class="overburden-dialog__title"> {{ isEdit ? 'Izmjena izvještaja o otkrivci' : 'Novi izvještaj o otkrivci' }}
+</h2>
+
+<div mat-dialog-content
+     [formGroup]="form"
+     class="overburden-dialog__content">
+
+  <div class="overburden-dialog__field">
+    <mat-form-field appearance="fill">
+      <mat-label>Datum izvještaja</mat-label>
+      <input matInput
+             [matDatepicker]="picker"
+             formControlName="reportDate">
+      <mat-datepicker-toggle matSuffix
+                             [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div class="overburden-dialog__field">
+    <mat-form-field appearance="fill">
+      <mat-label>Opis</mat-label>
+      <input matInput
+             formControlName="description">
+    </mat-form-field>
+  </div>
+
+  <div class="overburden-dialog__field">
+    <mat-form-field appearance="fill">
+      <mat-label>Napomena</mat-label>
+      <textarea matInput
+                formControlName="note"></textarea>
+    </mat-form-field>
+  </div>
+
+  <h3 class="overburden-dialog__entries-title">Unosi</h3>
+
+  <button mat-raised-button
+          color="primary"
+          class="overburden-dialog__add-button"
+          (click)="addEntry()">+ Dodaj unos
+  </button>
+
+  <div formArrayName="entries"
+       class="overburden-dialog__entries">
+
+    @for (entry of entries.controls; track $index; let i = $index) {
+
+      <div class="overburden-dialog__entry"
+           [formGroupName]="i">
+
+        <h4 class="overburden-dialog__entry-title">
+          Unos #{{ i + 1 }}
+        </h4>
+
+        <!-- WORKER -->
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+
+            <mat-label>Radnik</mat-label>
+
+            <input matInput
+                   [formControl]="$any(entry.get('worker'))"
+                   (input)="workerFilters[i].set($any($event.target).value)"
+                   [matAutocomplete]="workerAuto">
+
+            <mat-autocomplete
+              #workerAuto="matAutocomplete"
+              [displayWith]="displayWorker">
+
+              @for (w of filteredWorkers(i)(); track w.id) {
+                <mat-option [value]="w">
+                  {{ w.firstName }} {{ w.lastName }}
+                </mat-option>
+              }
+
+            </mat-autocomplete>
+
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Početak radnog vremena</mat-label>
+
+          <input matInput
+                 [matTimepicker]="startTimePicker"
+                 formControlName="startWorkTime">
+
+          <mat-timepicker-toggle matSuffix
+                                 [for]="startTimePicker"></mat-timepicker-toggle>
+
+          <mat-timepicker #startTimePicker></mat-timepicker>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Kraj radnog vremena</mat-label>
+
+          <input matInput
+                 [matTimepicker]="endTimePicker"
+                 formControlName="endWorkTime">
+
+          <mat-timepicker-toggle matSuffix
+                                 [for]="endTimePicker"></mat-timepicker-toggle>
+
+          <mat-timepicker #endTimePicker></mat-timepicker>
+
+        </mat-form-field>
+
+        <!-- MACHINE -->
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+
+            <mat-label>Mašina</mat-label>
+
+            <input matInput
+                   [formControl]="$any(entry.get('machine'))"
+                   (input)="machineFilters[i].set($any($event.target).value)"
+                   [matAutocomplete]="machineAuto">
+
+            <mat-autocomplete
+              #machineAuto="matAutocomplete"
+              [displayWith]="displayMachine">
+
+              @for (m of filteredMachines(i)(); track m.id) {
+                <mat-option [value]="m">
+                  {{ m.name }}
+                </mat-option>
+              }
+
+            </mat-autocomplete>
+
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Vrijeme paljenja mašine</mat-label>
+
+          <input
+            matInput
+            [matTimepicker]="startTimePickerGPRS"
+            formControlName="startWorkTimeGPRS"
+          />
+
+          <mat-timepicker-toggle matSuffix
+                                 [for]="startTimePickerGPRS"></mat-timepicker-toggle>
+          <mat-timepicker #startTimePickerGPRS></mat-timepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Vrijeme gašenja mašine</mat-label>
+
+          <input
+            matInput
+            [matTimepicker]="endTimePickerGPRS"
+            formControlName="endWorkTimeGPRS"
+          />
+
+          <mat-timepicker-toggle matSuffix
+                                 [for]="endTimePickerGPRS"></mat-timepicker-toggle>
+          <mat-timepicker #endTimePickerGPRS></mat-timepicker>
+        </mat-form-field>
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+            <mat-label>Broj tura</mat-label>
+            <input matInput
+                   formControlName="tripCount"
+                   type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+            <mat-label>Kilometri</mat-label>
+            <input matInput
+                   formControlName="kilometers"
+                   type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+            <mat-label>Gorivo (L)</mat-label>
+            <input matInput
+                   formControlName="fuelConsumption"
+                   type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+            <mat-label>Tone</mat-label>
+            <input matInput
+                   formControlName="tons"
+                   type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+            <mat-label>Std-range</mat-label>
+            <input matInput
+                   formControlName="stdRange">
+          </mat-form-field>
+        </div>
+
+        <div class="overburden-dialog__field">
+          <mat-form-field appearance="fill">
+            <mat-label>Napomena unosa</mat-label>
+            <textarea matInput
+                      formControlName="note"></textarea>
+          </mat-form-field>
+        </div>
+
+        <button mat-raised-button
+                color="warn"
+                class="overburden-dialog__remove-button"
+                (click)="removeEntry(i)">
+          Obriši
+        </button>
+
+        <mat-divider></mat-divider>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+<div mat-dialog-actions
+     align="end"
+     class="overburden-dialog__actions">
+
+  <button mat-button
+          class="overburden-dialog__cancel-button"
+          (click)="cancel()">Otkaži
+  </button>
+
+  <button mat-raised-button
+          color="primary"
+          class="overburden-dialog__confirm-button"
+          (click)="submit()"> {{ isEdit ? 'Sačuvaj izmjene' : 'Sačuvaj' }}
+  </button>
+
+</div>

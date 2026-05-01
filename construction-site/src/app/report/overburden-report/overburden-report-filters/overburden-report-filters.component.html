@@ -1,0 +1,95 @@
+@let start = startDate();
+@let end = endDate();
+<div class="dashboard__filters">
+
+  @for (f of filterUi; track f.key) {
+    <mat-form-field appearance="outline">
+      <mat-label>{{ f.label }}</mat-label>
+      <input
+        matInput
+        type="text"
+        [matAutocomplete]="auto"
+        [value]="f.input()"
+        (input)="f.setInput(onInputValue($event))">
+
+      <mat-autocomplete
+        #auto="matAutocomplete"
+        [displayWith]="f.display"
+        [autoActiveFirstOption]="true"
+        (optionSelected)="f.select($event.option.value)">
+
+        @for (item of f.filtered(); track item.id) {
+          <mat-option [value]="item">
+            {{ f.optionLabel(item) }}
+          </mat-option>
+        }
+
+      </mat-autocomplete>
+    </mat-form-field>
+  }
+
+  <mat-form-field appearance="outline">
+    <mat-label>Od datuma</mat-label>
+    <input matInput
+           [matDatepicker]="startPicker"
+           [value]="start"
+           (dateChange)="startDate.set($event.value)">
+    <mat-datepicker-toggle matSuffix
+                           [for]="startPicker"></mat-datepicker-toggle>
+    <mat-datepicker #startPicker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Do datuma</mat-label>
+    <input matInput
+           [matDatepicker]="endPicker"
+           [value]="end"
+           (dateChange)="endDate.set($event.value)">
+    <mat-datepicker-toggle matSuffix
+                           [for]="endPicker"></mat-datepicker-toggle>
+    <mat-datepicker #endPicker></mat-datepicker>
+  </mat-form-field>
+
+</div>
+@let filters = activeFilters();
+@if (filters.hasAny) {
+
+  <div class="dashboard__active-filters">
+
+    @if (filters.worker) {
+      <mat-chip class="dashboard__chip"
+                removable
+                (removed)="clearWorker()">
+        Radnik: {{ displayWorker(filters.worker) }}
+        <button matChipRemove>✕</button>
+      </mat-chip>
+    }
+    @if (filters.machine) {
+      <mat-chip class="dashboard__chip"
+                removable
+                (removed)="clearMachine()">
+        Mašina: {{ displayMachine(filters.machine) }}
+        <button matChipRemove>✕</button>
+      </mat-chip>
+    }
+    <mat-chip-set class="dashboard__chips">
+      @if (filters.start) {
+        <mat-chip class="dashboard__chip"
+                  removable
+                  (removed)="startDate.set(null)">
+          Od: {{ filters.start | date:'dd.MM.yyyy' }}
+          <button matChipRemove>✕</button>
+        </mat-chip>
+      }
+      @if (filters.end) {
+        <mat-chip class="dashboard__chip"
+                  removable
+                  (removed)="endDate.set(null)">
+          Do: {{ filters.end | date:'dd.MM.yyyy' }}
+          <button matChipRemove>✕</button>
+        </mat-chip>
+      }
+    </mat-chip-set>
+
+  </div>
+}
