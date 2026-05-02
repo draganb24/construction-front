@@ -3,4 +3,5 @@ export interface WorkerInterface {
   firstName: string;
   lastName: string;
   fullName: string;
+  isActive: boolean;
 }
