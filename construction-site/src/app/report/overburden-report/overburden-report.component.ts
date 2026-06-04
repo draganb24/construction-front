@@ -121,10 +121,12 @@ export class OverburdenReportComponent {
 
           acc.trips += e.tripCount || 0;
           acc.kilometers += e.kilometers || 0;
-          acc.machineHours += e.machineHours || 0;
+          const machineHours: number = Number(e.machineHours) || 0;
+          const tons: number = Number(e.tons) || 0;
+          acc.machineHours += machineHours;
           acc.fuelConsumption += e.fuelConsumption || 0;
           acc.kmPerTone += e.kmPerTone || 0;
-          acc.mhPerTone += e.mhPerTone || 0;
+          acc.mhPerTone += tons > 0 ? this.roundUp4(machineHours / tons) : 0;
 
           return acc;
         },
@@ -187,4 +189,7 @@ export class OverburdenReportComponent {
     });
   }
 
+  private roundUp4(value: number): number {
+    return Math.ceil(value * 10000) / 10000;
+  }
 }

@@ -50,7 +50,7 @@ export class OverburdenReportEntryComponent {
     { key: 'note', label: 'Napomena' },
     { key: 'startWorkTime', label: 'Početak radnog vremena' },
     { key: 'endWorkTime', label: 'Kraj radnog vremena' },
-    { key: 'totalWorkTime', label: 'Ukupno radno vrijeme' },
+    { key: 'totalWorkTime', label: 'Ukupno radno vrijeme (h)' },
     { key: 'startWorkTimeGPRS', label: 'Vrijeme paljenja mašine' },
     { key: 'endWorkTimeGPRS', label: 'Vrijeme gašenja mašine' }
   ];

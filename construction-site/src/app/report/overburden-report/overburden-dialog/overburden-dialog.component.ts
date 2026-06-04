@@ -69,7 +69,7 @@ import { OverburdenReportRequestInterface } from '../interfaces/overburden-repor
     MatTimepicker
   ],
   templateUrl: './overburden-dialog.component.html',
-  styleUrls: ['./overburden-dialog.component.scss']
+  styleUrls: [ './overburden-dialog.component.scss' ]
 })
 export class OverburdenDialogComponent implements OnInit {
 
@@ -107,9 +107,9 @@ export class OverburdenDialogComponent implements OnInit {
     this.isEdit = !!data;
 
     this.form = this.fb.group({
-      reportDate: ['', Validators.required],
-      description: ['', Validators.required],
-      note: [''],
+      reportDate: [ '', Validators.required ],
+      description: [ '', Validators.required ],
+      note: [ '' ],
       entries: this.fb.array([])
     });
   }
@@ -138,10 +138,10 @@ export class OverburdenDialogComponent implements OnInit {
         entry.patchValue({
           worker: e.worker ?? { id: e.workerId, firstName: '', lastName: '' },
           machine: e.machine ?? { id: e.machineId, name: '' },
-          startWorkTime: e.startWorkTime ? new Date(`1970-01-01T${e.startWorkTime}`) : null,
-          endWorkTime: e.endWorkTime ? new Date(`1970-01-01T${e.endWorkTime}`) : null,
-          startWorkTimeGPRS: e.startWorkTimeGPRS ? new Date(`1970-01-01T${e.startWorkTimeGPRS}`) : null,
-          endWorkTimeGPRS: e.endWorkTimeGPRS ? new Date(`1970-01-01T${e.endWorkTimeGPRS}`) : null,
+          startWorkTime: e.startWorkTime ? new Date(`1970-01-01T${ e.startWorkTime }`) : null,
+          endWorkTime: e.endWorkTime ? new Date(`1970-01-01T${ e.endWorkTime }`) : null,
+          startWorkTimeGPRS: e.startWorkTimeGPRS ? new Date(`1970-01-01T${ e.startWorkTimeGPRS }`) : null,
+          endWorkTimeGPRS: e.endWorkTimeGPRS ? new Date(`1970-01-01T${ e.endWorkTimeGPRS }`) : null,
           tripCount: e.tripCount,
           kilometers: e.kilometers,
           machineHours: e.machineHours,
@@ -168,19 +168,19 @@ export class OverburdenDialogComponent implements OnInit {
     const entry = this.fb.group({
       worker: new FormControl<WorkerAutocompleteInterface | string>('', { nonNullable: true }),
       machine: new FormControl<MachineAutocompleteInterface | string>('', { nonNullable: true }),
-      startWorkTime: [null],
-      endWorkTime: [null],
-      startWorkTimeGPRS: [null],
-      endWorkTimeGPRS: [null],
-      tripCount: [0],
-      kilometers: [0],
-      machineHours: [0],
-      fuelConsumption: [0],
-      tons: [0],
-      kmPerTone: [{ value: 0, disabled: true }],
-      mhPerTone: [{ value: 0, disabled: true }],
-      stdRange: [''],
-      note: ['']
+      startWorkTime: [ null ],
+      endWorkTime: [ null ],
+      startWorkTimeGPRS: [ null ],
+      endWorkTimeGPRS: [ null ],
+      tripCount: [ 0 ],
+      kilometers: [ 0 ],
+      machineHours: [ 0 ],
+      fuelConsumption: [ 0 ],
+      tons: [ 0 ],
+      kmPerTone: [ { value: 0, disabled: true } ],
+      mhPerTone: [ { value: 0, disabled: true } ],
+      stdRange: [ '' ],
+      note: [ '' ]
     });
 
     entry.valueChanges.subscribe(values => {
@@ -208,7 +208,7 @@ export class OverburdenDialogComponent implements OnInit {
       const search: string = this.workerFilters[index]().toLowerCase();
 
       return this.workers().filter(w =>
-        `${w.firstName} ${w.lastName}`
+        `${ w.firstName } ${ w.lastName }`
           .toLowerCase()
           .includes(search)
       );
@@ -216,22 +216,22 @@ export class OverburdenDialogComponent implements OnInit {
 
   filteredMachines: (index: number) => Signal<MachineAutocompleteInterface[]> =
     (index: number): Signal<MachineAutocompleteInterface[]> =>
-    computed((): MachineInterface[] => {
-      const search: string = this.machineFilters[index]().toLowerCase();
+      computed((): MachineInterface[] => {
+        const search: string = this.machineFilters[index]().toLowerCase();
 
-      return this.machines().filter(m =>
-        m.name
-          .toLowerCase()
-          .includes(search)
-      );
-    });
+        return this.machines().filter(m =>
+          m.name
+            .toLowerCase()
+            .includes(search)
+        );
+      });
 
   removeEntry(index: number): void {
     this.entries.removeAt(index);
   }
 
   displayWorker(worker: WorkerAutocompleteInterface): string {
-    return worker ? `${worker.firstName} ${worker.lastName}` : '';
+    return worker ? `${ worker.firstName } ${ worker.lastName }` : '';
   }
 
   displayMachine(machine: MachineAutocompleteInterface): string {
@@ -243,14 +243,15 @@ export class OverburdenDialogComponent implements OnInit {
 
     const payload: any = this.form.getRawValue();
 
-    const formatTime: (date: Date | null) => string | null  = (date: Date | null): string | null => {
+    const formatTime: (date: Date | null) => string | null = (date: Date | null): string | null => {
       if (!date) return null;
 
       const hours: string = date.getHours().toString().padStart(2, '0');
       const minutes: string = date.getMinutes().toString().padStart(2, '0');
 
-      return `${hours}:${minutes}`;
+      return `${ hours }:${ minutes }`;
     };
+    payload.reportDate = this.formatDate(payload.reportDate);
 
     payload.entries = payload.entries.map((e: any): any => ({
       ...e,
@@ -267,6 +268,16 @@ export class OverburdenDialogComponent implements OnInit {
 
   cancel(): void {
     this.dialogRef.close();
+  }
+
+  private formatDate(date: Date | null): string | null {
+    if (!date) return null;
+
+    const year: number = date.getFullYear();
+    const month: string = String(date.getMonth() + 1).padStart(2, '0');
+    const day: string = String(date.getDate()).padStart(2, '0');
+
+    return `${ year }-${ month }-${ day }`;
   }
 
 }

@@ -6,11 +6,11 @@ export interface OverburdenReportEntryResponseInterface {
   machineName: string;
   tripCount: number;
   kilometers: number;
-  machineHours: number;
+  machineHours: string;
   fuelConsumption: number;
   tons: number;
   kmPerTone: number;
-  mhPerTone: number;
+  mhPerTone: string;
   stdRange: string;
   note: string;
   startWorkTime: string;
