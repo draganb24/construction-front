@@ -36,6 +36,7 @@ import { OverburdenDialogComponent } from './overburden-dialog/overburden-dialog
 import { ToastService } from '../../shared/toast/toast.service';
 import { HttpResourceRef } from '@angular/common/http';
 import { FiltersQueryInterface } from './overburden-report-filters/interfaces/filters-query.interface';
+import { roundUp2 } from '../../shared/utils/number.util';
 
 @Component({
   selector: 'app-overburden-report',
@@ -123,10 +124,10 @@ export class OverburdenReportComponent {
           acc.kilometers += e.kilometers || 0;
           const machineHours: number = Number(e.machineHours) || 0;
           const tons: number = Number(e.tons) || 0;
-          acc.machineHours += machineHours;
+          acc.machineHours = roundUp2(acc.machineHours + roundUp2(machineHours));
           acc.fuelConsumption += e.fuelConsumption || 0;
-          acc.kmPerTone += e.kmPerTone || 0;
-          acc.mhPerTone += tons > 0 ? this.roundUp4(machineHours / tons) : 0;
+          acc.kmPerTone = roundUp2(acc.kmPerTone + roundUp2(e.kmPerTone || 0));
+          acc.mhPerTone = roundUp2(acc.mhPerTone + (tons > 0 ? roundUp2(machineHours / tons) : 0));
 
           return acc;
         },
@@ -187,9 +188,5 @@ export class OverburdenReportComponent {
         }
       });
     });
-  }
-
-  private roundUp4(value: number): number {
-    return Math.ceil(value * 10000) / 10000;
   }
 }

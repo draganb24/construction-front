@@ -15,7 +15,7 @@
       <td mat-cell
           *matCellDef="let element"
           class="entries-table__cell">
-        {{ element[col.key] }}
+        {{ displayValue(element, col.key) }}
       </td>
     </ng-container>
   }

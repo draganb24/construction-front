@@ -13,6 +13,7 @@ import {
   MatTable
 } from '@angular/material/table';
 import { ColumnKey } from './column-key';
+import { roundUp2 } from '../../../shared/utils/number.util';
 
 @Component({
   selector: 'app-overburden-report-entry',
@@ -56,4 +57,11 @@ export class OverburdenReportEntryComponent {
   ];
 
   displayedColumns = this.columnConfig.map(c => c.key);
+
+  displayValue(element: OverburdenReportEntryResponseInterface, key: ColumnKey): string | number {
+    if (key === 'machineHours' || key === 'kmPerTone' || key === 'mhPerTone') {
+      return roundUp2(Number(element[key]) || 0);
+    }
+    return element[key];
+  }
 }
